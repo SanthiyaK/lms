@@ -17,7 +17,7 @@ services:
     ports:
       - "5000:5000"
     environment:
-      - MONGO_URI=mongodb+srv://johotechuzhavan:Pimn5QkG822Go4s9@cluster0.aa9wn.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+      - MONGO_URI=XXXX
       - JWT_SECRET=supersecret
       - PORT=5000
     depends_on:
