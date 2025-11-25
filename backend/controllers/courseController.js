@@ -1,5 +1,6 @@
 const Course = require('../models/Course');
 
+// Create course (admin/instructor)
 exports.createCourse = async (req, res) => {
   try {
     const course = await Course.create(req.body);
@@ -9,6 +10,7 @@ exports.createCourse = async (req, res) => {
   }
 };
 
+// Get all courses
 exports.getCourses = async (req, res) => {
   try {
     const list = await Course.find().populate('instructor');

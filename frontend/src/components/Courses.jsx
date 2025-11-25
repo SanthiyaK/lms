@@ -3,7 +3,13 @@ import api from '../api';
 
 export default function Courses(){
   const [courses,setCourses]=useState([]);
-  useEffect(()=>{ api.get('/courses').then(r=>setCourses(r.data)).catch(console.error); },[]);
+
+  useEffect(()=>{
+    api.get('/courses')
+       .then(r=>setCourses(r.data))
+       .catch(console.error);
+  },[]);
+
   return (
     <div>
       <h2>Courses</h2>

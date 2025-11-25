@@ -3,16 +3,18 @@ import api from '../api';
 
 export default function CreateInstructor(){
   const [form,setForm]=useState({name:'',email:''});
+
   const submit=async(e)=>{
     e.preventDefault();
     try{
-      await api.post('/instructors',form);
+      await api.post('/instructors', form);
       alert('Instructor created');
       window.location.href='/create-course';
     }catch(err){
       alert(err.response?.data?.message || 'Error');
     }
   };
+
   return (
     <div>
       <h2>Create Instructor</h2>

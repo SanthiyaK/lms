@@ -8,12 +8,12 @@ export default function Login() {
     e.preventDefault();
 
     try {
-      // IMPORTANT: cookies are auto-sent because withCredentials=true in api.js
       const res = await api.post("/auth/login", form);
 
-      // Save only role + name (token is in cookie, NOT in JS!)
-      localStorage.setItem("role", res.data.role);
-      localStorage.setItem("name", res.data.name);
+      // Store user data in localStorage
+      localStorage.setItem('user', JSON.stringify(res.data.user));
+      localStorage.setItem('role', res.data.user.role);
+      localStorage.setItem('name', res.data.user.name);
 
       window.location.href = "/courses";
     } catch (err) {

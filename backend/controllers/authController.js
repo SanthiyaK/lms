@@ -1,4 +1,3 @@
-
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -36,7 +35,26 @@ exports.loginUser = async (req, res) => {
       maxAge: 7*24*60*60*1000
     });
 
-    res.json({ message: "Login successful" });
+    // Return user data including role and name
+    res.json({ 
+      message: "Login successful", 
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+// Add this new endpoint to get current user
+exports.getCurrentUser = async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select('-password');
+    res.json(user);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

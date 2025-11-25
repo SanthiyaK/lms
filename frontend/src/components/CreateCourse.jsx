@@ -4,8 +4,24 @@ import api from '../api';
 export default function CreateCourse(){
   const [form,setForm]=useState({title:'',description:'',instructor:''});
   const [instructors,setInstructors]=useState([]);
-  useEffect(()=>{ api.get('/instructors').then(r=>setInstructors(r.data)).catch(console.error); },[]);
-  const submit=async(e)=>{ e.preventDefault(); try{ await api.post('/courses',form); alert('Course created'); window.location.href='/courses'; }catch(err){ alert(err.response?.data?.message || 'Error'); } };
+
+  useEffect(()=>{
+    api.get('/instructors')
+       .then(r=>setInstructors(r.data))
+       .catch(console.error);
+  },[]);
+
+  const submit=async(e)=>{
+    e.preventDefault();
+    try{
+      await api.post('/courses',form);
+      alert('Course created');
+      window.location.href='/courses';
+    }catch(err){
+      alert(err.response?.data?.message || 'Error');
+    }
+  };
+
   return (
     <div>
       <h2>Create Course</h2>

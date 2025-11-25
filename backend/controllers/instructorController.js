@@ -1,5 +1,6 @@
 const Instructor = require('../models/Instructor');
 
+// Create instructor
 exports.createInstructor = async (req, res) => {
   try {
     const inst = await Instructor.create(req.body);
@@ -9,6 +10,7 @@ exports.createInstructor = async (req, res) => {
   }
 };
 
+// Get all instructors
 exports.getInstructors = async (req, res) => {
   try {
     const list = await Instructor.find();
